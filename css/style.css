@@ -1,0 +1,1135 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+/* html {
+    scroll-behavior: smooth;
+} */
+
+body {
+    background-color: #ffffff;
+    color: #4a3532;
+    line-height: 1.6;
+}
+
+/* =========================================
+   2. NAVBAR
+   ========================================= */
+.navbar {
+    background-color: #2C1B18;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    height: 55px;
+    opacity: 0.7;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.home-icon {
+    color: #D2691E;
+    font-size: 1.5rem;
+}
+
+.search-bar {
+    background: #fff;
+    border-radius: 20px;
+    padding: 5px 15px;
+    display: flex;
+    align-items: center;
+}
+
+.search-bar input {
+    border: none;
+    outline: none;
+    padding-left: 8px;
+    width: 150px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #D2691E;
+}
+
+/* =========================================
+   3. HERO SECTION
+   ========================================= */
+.hero {
+    height: 100vh;
+
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1500&q=80') center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.hero p {
+    font-size: 1rem;
+    margin-bottom: 30px;
+    max-width: 600px;
+    letter-spacing: 2px;
+}
+
+/* BUTTONS */
+.btn {
+    padding: 12px 30px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.btn-white {
+    background: #fff;
+    color: #2C1B18;
+}
+
+.btn-purple {
+    background: #D2691E;
+    color: #fff;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+/* =========================================
+   4. SECTIONS & CARDS
+   ========================================= */
+section {
+    padding: 100px 0;
+}
+
+h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #2C1B18;
+}
+
+.underline {
+    width: 100px;
+    height: 3px;
+    background: #D2691E;
+    margin: 10px auto 40px;
+}
+
+.card-container {
+    height: 500px;
+    display: flex;
+
+    grid-gap: 30px;
+    padding: 0 10%;
+}
+
+/* .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 33.3%);
+    gap: 30px;
+    padding: 0 10%;
+} */
+
+.card {
+    background: #FDF5E6;
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    transition: all 0.3s ease;
+    height: 300px;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.card i {
+    font-size: 3rem;
+    color: #6F4E37;
+    margin-bottom: 20px;
+}
+
+.card a {
+    text-decoration: none;
+}
+
+/* =========================================
+   5. MENU SECTION
+   ========================================= */
+.coffee-menu {
+    background-color: #2C1B18;
+    color: #fff;
+}
+
+.coffee-menu h2 {
+    color: #fff;
+}
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 60px;
+    padding: 0 10%;
+}
+
+.menu-category h3 {
+    color: var(--accent-roast);
+    border-bottom: 1px solid #4a3532;
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    border-bottom: 1px dotted #4a3532;
+    padding-bottom: 5px;
+}
+
+/* =========================================
+   6. PORTFOLIO & STATS
+   ========================================= */
+.portfolio-section {
+    background-color: #FDF5E6;
+    height: 100vh;
+}
+
+.portfolio-grid {
+    width: 90%;
+    margin: 0 auto;
+    text-align: center;
+
+}
+
+.portfolio-item {
+    display: inline-block;
+    /* Puts items side-by-side */
+    width: 300px;
+    height: 250px;
+    margin: 10px;
+    position: relative;
+    /* NECESSARY to hold the overlay inside */
+    overflow: hidden;
+    /* Hides the overlay until we need it */
+    border-radius: 8px;
+
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Makes sure images don't look squished */
+}
+
+/* 3. The Hover Overlay (The Secret Trick) */
+.portfolio-overlay {
+    position: absolute;
+    /* Sits directly on top of the image */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(63, 81, 181, 0.8);
+    /* Blue tint with transparency */
+    color: white;
+    display: flex;
+    /* Centers text and icons */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    /* HIDES it by default */
+    transition: 0.4s;
+    /* Makes it fade in smoothly */
+}
+
+/* 4. SHOW the overlay when touching the item */
+.portfolio-item:hover .portfolio-overlay {
+    opacity: 1;
+    /* Fades in the blue box */
+}
+
+/* 5. Icon Buttons */
+.icons {
+    margin-top: 15px;
+}
+
+.icon-btn {
+    background: white;
+    border: none;
+    padding: 8px;
+    margin: 0 5px;
+    border-radius: 4px;
+    color: #3f51b5;
+    cursor: pointer;
+}
+
+.icon-btn:hover {
+    background: #eeeeee;
+}
+
+
+.pricing-grid {
+    display: flex;
+    justify-content: center;
+}
+
+.price-card {
+    background: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    border: 1px solid #eee;
+    text-align: center;
+}
+
+.price-circle {
+    width: 120px;
+    height: 120px;
+    border: 2px solid #D2691E;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+
+/* --- THE MAIN SECTION --- */
+.offer-section {
+    padding: 80px 5%;
+    background-color: #fff;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 34px;
+    color: #2C1B18;
+    text-transform: capitalize;
+}
+
+.accent-line {
+    width: 50px;
+    height: 3px;
+    background-color: #D2691E;
+    margin: 15px auto 50px;
+}
+
+/* --- THE GRID LAYOUT --- */
+.offer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.offer-box {
+    width: 31%;
+    float: left;
+    margin: 1%;
+    padding: 35px 25px;
+    border: 1px solid #eee;
+    border-radius: 15px;
+    text-align: left;
+    background-color: #FDF5E6;
+    min-height: 250px;
+
+    /* --- FIX #1: The Anchor --- */
+    /* This keeps the ::after overlay INSIDE the box */
+    position: relative;
+
+    /* Smooth transition for the border/background */
+    transition: all 0.3s ease;
+}
+
+/* --- THE HOVER OVERLAY --- */
+.offer-box::after {
+    position: absolute;
+    content: "";
+
+    /* Start position */
+    top: 0;
+    left: 0;
+    width: 0;
+    /* Starts invisible */
+    height: 100%;
+    /* Full height */
+
+    background-color: #2b1810;
+    opacity: 0.9;
+    /* Darker to make white text readable */
+    border-radius: 15px;
+    /* Matches the box corners */
+
+    /* --- FIX #2: Layering --- */
+    /* Sit underneath the text, but on top of the box background */
+    z-index: 1;
+
+    transition: width 0.4s ease;
+    /* Makes it slide smoothly */
+}
+
+/* When hovering, expand width to 100% */
+.offer-box:hover::after {
+    width: 100%;
+}
+
+/* --- TEXT & ICON LAYERING --- */
+/* FIX #3: Bring content to the front */
+/* We need position: relative and z-index: 2 so the text sits ON TOP of the overlay */
+.offer-box h3,
+.offer-box p,
+.offer-box i {
+    position: relative;
+    z-index: 2;
+    transition: color 0.3s ease;
+}
+
+/* --- COLORS ON HOVER --- */
+/* When hovering the box, change the text colors inside */
+.offer-box:hover h3 {
+    color: #D2691E;
+    /* Orange Title */
+}
+
+.offer-box:hover p {
+    color: #fff;
+    /* White Text */
+}
+
+.offer-box:hover i {
+    color: #fff;
+    /* White Icon */
+}
+
+/* --- DEFAULT TEXT STYLES --- */
+.offer-box i {
+    font-size: 30px;
+    color: #D2691E;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.offer-box h3 {
+    font-size: 20px;
+    color: #2C1B18;
+    margin-bottom: 12px;
+}
+
+.offer-box p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* --- WHY CHOOSE US SECTION --- */
+.choose-us {
+    padding: 80px 10%;
+    background-color: #FDF5E6;
+    /* Warm Cream background */
+}
+
+.choose-container {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+/* LEFT SIDE */
+.choose-text {
+    flex: 1;
+    text-align: left;
+}
+
+/* The "Why Choose Us" Title specifically */
+.choose-text .main-title {
+    color: #2C1B18;
+    text-align: left;
+    /* Deep Espresso Brown */
+}
+
+/* The Blue line becomes Cinnamon */
+.choose-text .line {
+    background-color: #D2691E;
+    margin-left: 10px;
+
+
+}
+
+.intro-p {
+    color: #5a4a42;
+    /* Soft Muted Brown */
+    font-size: 25px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.check-list {
+    list-style: none;
+}
+
+.check-list li {
+    margin-bottom: 15px;
+    font-size: 23px;
+    color: #2C1B18;
+    /* Dark Brown for readability */
+    display: flex;
+    align-items: center;
+    line-height: 1.6;
+}
+
+/* The Checkmarks change from Blue to Orange */
+.check-list i {
+    color: #D2691E;
+    /* Cinnamon Orange checkmarks */
+    margin-right: 15px;
+    font-size: 14px;
+}
+
+/* RIGHT SIDE */
+.choose-image {
+    flex: 1;
+    text-align: center;
+}
+
+.choose-image img {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 8px;
+    /* Slightly smoother corners */
+    border: 5px solid #fff;
+    /* White frame effect */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* THE SLIDER DOTS */
+.dots {
+    margin-top: 20px;
+}
+
+.dot {
+    height: 10px;
+    width: 10px;
+    background-color: #d7ccc8;
+    /* Light latte color for inactive dots */
+    border-radius: 50%;
+    display: inline-block;
+    margin: 0 5px;
+}
+
+.dot:hover {
+    background-color: #2C1B18;
+}
+
+/* The Active Dot changes from Purple to Dark Brown */
+.dot.active {
+    background-color: #2C1B18;
+    /* Deep Espresso active dot */
+}
+
+/* --- PRICING SECTION --- */
+/* --- PRICING SECTION --- */
+/* THE CIRCULAR PRICE BADGE */
+.price-circle {
+    width: 120px;
+    height: 120px;
+    border: 2px solid #D2691E;
+    /* Orange border instead of purple */
+    border-radius: 50%;
+    margin: 0 auto 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #fffaf5;
+    /* Very light cream background */
+}
+
+.price-circle .amount {
+    color: #2C1B18;
+    /* Espresso Brown text */
+    font-size: 32px;
+}
+
+/* THE PURCHASE BUTTON */
+.buy-btn {
+    border: 1px solid #D2691E;
+    color: #D2691E;
+    background: transparent;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.buy-btn:hover {
+    background: #D2691E;
+    /* Button fills with orange on hover */
+    color: white;
+}
+
+.stats-banner {
+    /* Background with a dark espresso tint overlay */
+    background: linear-gradient(rgba(92, 67, 63, 0.85), rgba(96, 70, 65, 0.85)),
+        url(../images/coffee3.jfif);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    /* Parallax effect like professional sites */
+
+    padding: 100px 10%;
+    display: flex;
+    /* Horizontal layout for 4 items */
+    justify-content: space-around;
+    align-items: center;
+    color: white;
+    /* White text for high contrast */
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-item i {
+    font-size: 38px;
+    color: #D2691E;
+    /* Soft purple icon to match your brand */
+    margin-bottom: 15px;
+    display: block;
+}
+
+.stat-item h2 {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.stat-item p {
+    font-size: 14px;
+    text-transform: capitalize;
+    color: #dddddd;
+    /* Slightly muted text for the labels */
+    letter-spacing: 1px;
+}
+
+/* --- PRICING SECTION --- */
+.pricing-section {
+    padding: 80px 10%;
+    text-align: center;
+    background-color: #FDF5E6;
+    /* Warm Cream background */
+}
+
+.pricing-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.pricing-card {
+    flex: 1;
+    min-width: 300px;
+    max-width: 350px;
+    padding: 45px 25px;
+    border: 1px solid #d7ccc8;
+    /* Light latte border */
+    border-radius: 15px;
+    background-color: #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pricing-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(44, 27, 24, 0.1);
+}
+
+.pricing-card h3 {
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    margin-bottom: 30px;
+    color: #2C1B18;
+    /* Espresso Brown */
+}
+
+/* --- THE CIRCULAR PRICE BADGE --- */
+.price-circle {
+    width: 125px;
+    height: 125px;
+    border: 2px solid #D2691E;
+    /* Cinnamon Orange Circle */
+    border-radius: 50%;
+    margin: 0 auto 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #fffaf5;
+}
+
+.price-circle .amount {
+    font-size: 34px;
+    font-weight: bold;
+    color: #2C1B18;
+}
+
+.price-circle .unit {
+    font-size: 11px;
+    color: #D2691E;
+    margin-top: -5px;
+    font-weight: bold;
+}
+
+/* --- FEATURES & BUTTON --- */
+.features {
+    list-style: none;
+    margin-bottom: 35px;
+}
+
+.features li {
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #5a4a42;
+    /* Soft Muted Brown */
+}
+
+.buy-btn {
+    padding: 12px 40px;
+    border: 1px solid #D2691E;
+    background-color: transparent;
+    color: #D2691E;
+    border-radius: 25px;
+    /* Rounded button like your hero buttons */
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.buy-btn:hover {
+    background-color: #D2691E;
+    color: white;
+}
+
+
+
+/* --- REVIEW BANNER STYLING --- */
+.review-banner {
+    background: linear-gradient(rgba(44, 27, 24, 0.85), rgba(44, 27, 24, 0.85)),
+        url(../images/images4.jfif);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    /* Parallax effect like professional sites */
+
+    padding: 100px 10%;
+    display: flex;
+    /* Horizontal layout for 4 items */
+    justify-content: space-around;
+    align-items: center;
+    color: white;
+    /* White text for high contrast */
+}
+
+.review-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 40px;
+
+}
+
+.profile2-item {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    align-items: center;
+    /* Aligns image and text horizontally */
+    text-align: left;
+}
+
+/* CIRCULAR PROFILE IMAGE */
+.profile2-img {
+    margin-right: 20px;
+}
+
+.profile2-img img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    /* Perfect circle as seen in image */
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    object-fit: cover;
+}
+
+/* TEXT CONTENT */
+.profile2-info h3 {
+    font-size: 24px;
+    margin-bottom: 2px;
+}
+
+.profile2-info .role {
+    display: block;
+    color: #D2691E;
+    /* Brand purple from your navbar */
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.profile2-info p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cccccc;
+    /* Muted white for secondary text */
+    max-width: 350px;
+}
+
+/* Container for each member */
+.portfolio2-item {
+    position: relative;
+    /* Essential for overlay positioning */
+    background: #e6e6e6;
+    /* Light grey background for the card */
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* The Overlay: Light Purple Tint */
+.portfolio2-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(186, 186, 245, 0.7);
+    /* Purple transparent tint */
+    opacity: 0;
+    /* Hidden by default */
+    transition: opacity 0.3s ease;
+    display: flex;
+    justify-content: flex-end;
+    /* Aligns social bar to the right */
+    align-items: center;
+}
+
+/* Hover Effect: Show overlay on all team divs */
+.portfolio2-item:hover .portfolio2-overlay {
+    opacity: 1;
+}
+
+
+
+/* Ensure images and text look clean */
+.portfolio2-item img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+}
+
+*/
+
+/* .team-info h4 {
+    margin: 5px 0;
+    text-transform: capitalize;
+}
+
+.team-info p {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* Section & Title */
+.team-section {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: #faf8f5;
+    height: 100vh;
+    /* Light cream background */
+}
+
+*/
+
+/* Section Container */
+/* .team-section {
+    padding: 80px 0;
+    text-align: center;
+    background-color: #fff;
+}
+
+/* Coffee Gold Underline */
+.underline {
+    width: 50px;
+    height: 3px;
+    background-color: #b38b59;
+    margin: 10px auto 40px;
+}
+
+.team-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+/* New Class Name: .team-member */
+.team-member {
+    width: 280px;
+    text-align: center;
+}
+
+.team-image-wrapper {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: #f5f5f5;
+}
+
+.team-image-wrapper img {
+    width: 100%;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+/* New Class Name: .team-overlay */
+.team-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(43, 24, 16, 0.7);
+    /* Deep Espresso Brown */
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+/* Hover States */
+.team-member:hover .team-overlay {
+    opacity: 1;
+}
+
+.team-member:hover img {
+    transform: scale(1.05);
+}
+
+/* Social Bar */
+.social-sidebar {
+    background-color: #b38b59;
+    /* Coffee Gold */
+    display: flex;
+    flex-direction: column;
+    padding: 10px 5px;
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+}
+
+.team-member:hover .social-sidebar {
+    transform: translateX(0);
+}
+
+.social-sidebar i {
+    color: #fff;
+    padding: 12px;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.social-sidebar i:hover {
+    color: #2b1810;
+}
+
+/* Text Info */
+.team-info {
+    padding: 20px 0;
+}
+
+.team-info h4 {
+    color: #2b1810;
+    margin: 0;
+    font-size: 1.3rem;
+    font-family: serif;
+}
+
+.team-info p {
+    color: #b38b59;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-top: 5px;
+}
+
+/* Section Styles */
+.coffee-news-section {
+    padding: 80px 20px;
+    text-align: center;
+    background-color: #faf8f6;
+    /* Soft cream background */
+}
+
+.coffee-news-section h2 {
+    color: #2b1810;
+    /* Espresso Dark Brown */
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.underline {
+    width: 60px;
+    height: 3px;
+    background-color: #b38b59;
+    /* Roasted Gold */
+    margin: 10px auto 50px;
+}
+
+/* Flex Grid for Alignment */
+.news-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* The News Card */
+.news-card {
+    width: 350px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s ease;
+    text-align: center;
+    /* English alignment */
+}
+
+.news-card:hover {
+    box-shadow: 0 10px 25px rgba(43, 24, 16, 0.1);
+    transform: translateY(-5px);
+}
+
+/* THE FIX: Unified Image Size */
+.news-image-box {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    /* Lock the height for all news photos */
+}
+
+.news-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Crops images to fit without stretching */
+    display: block;
+}
+
+
+.news-content {
+    padding: 25px;
+}
+
+
+
+.news-meta {
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 15px;
+}
+
+.news-meta i {
+    color: #b38b59;
+    margin-right: 5px;
+}
+
+.news-content h4 {
+    color: #2b1810;
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+}
+
+.news-content p {
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    height: 65px;
+    /* Keeps description area consistent */
+    overflow: hidden;
+}
+
+/* Link Button */
+.read-more {
+    text-decoration: none;
+    color: #2b1810;
+    font-weight: bold;
+    font-size: 0.9rem;
+    border-bottom: 2px solid #b38b59;
+    padding-bottom: 3px;
+    transition: 0.3s;
+}
+
+.read-more:hover {
+    color: #b38b59;
+    padding-left: 5px;
+}
+
+footer {
+    background: #2C1B18;
+    color: #fff;
+    text-align: center;
+    padding: 50px;
+}
+
+.socials i {
+    margin: 0 15px;
+    font-size: 1.8rem;
+    color: #D2691E;
+    cursor: pointer;
+}
